@@ -35,7 +35,7 @@ A small Java + JDBC project that shows what database transactions do and what go
 The connection settings can be changed with the environment variables `DB_URL`, `DB_USER` and `DB_PASSWORD`. The defaults (`bank` / `bank123`) are only meant for a local practice database.
 
 ## Key ideas
-
+- Row locks (`SELECT ... FOR UPDATE`) protect against lost updates, and InnoDB resolves deadlocks with error 1213, so the application has to retry.
 - `setAutoCommit(false)` starts a transaction, `commit()` confirms it, `rollback()` undoes it.
 - `PreparedStatement` is used for all queries with parameters.
 - Rolling back in the `catch` block keeps the connection clean after errors.
