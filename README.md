@@ -30,6 +30,12 @@ A small Java + JDBC project that shows what database transactions do and what go
 
 The connection settings can be changed with the environment variables `DB_URL`, `DB_USER` and `DB_PASSWORD`. The defaults (`bank` / `bank123`) are only meant for a local practice database.
 
+## Run order
+
+1. Run `Main` to see commit and rollback.
+2. Run `LostUpdateDemo` to see the lost update with and without `FOR UPDATE`.
+3. Run `DeadlockDemo` to see a deadlock and the automatic retry.
+
 ## Key ideas
 
 - `setAutoCommit(false)` starts a transaction, `commit()` confirms it, `rollback()` undoes it.
