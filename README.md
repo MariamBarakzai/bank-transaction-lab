@@ -20,8 +20,12 @@ A small Java + JDBC project that shows what database transactions do and what go
 ## Setup
 
 1. Start MariaDB (for example with XAMPP).
-2. Run `sql/schema.sql` to create the database `bank_demo` with two accounts.
-3. Create a database user:
+2. Create the database and tables as the database administrator:
+   ```
+   mysql -u root -p < sql/schema.sql
+   ```
+   This creates the database `bank_demo` with two accounts.
+3. In the `mysql` client, create a database user for the application:
    ```sql
    CREATE USER 'bank'@'localhost' IDENTIFIED BY 'bank123';
    GRANT ALL PRIVILEGES ON bank_demo.* TO 'bank'@'localhost';
